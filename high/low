@@ -1,0 +1,38 @@
+import random
+
+def higher_lower_game():
+    print("Welcome to the Higher/Lower Guessing Game!")
+
+    # Step 1: Get valid lower and upper bounds
+    while True:
+        try:
+            lower_bound = int(input("Enter the lower bound: "))
+            upper_bound = int(input("Enter the upper bound: "))
+            if lower_bound < upper_bound:
+                break
+            else:
+                print("Invalid range. Lower bound must be less than upper bound. Please try again.")
+        except ValueError:
+            print("Please enter valid integers.")
+
+    # Step 2: Generate random number
+    secret_number = random.randint(lower_bound, upper_bound)
+
+    # Step 3: Game loop
+    guess = None
+    while guess != secret_number:
+        try:
+            guess = int(input(f"Guess a number between {lower_bound} and {upper_bound}: "))
+            if guess < lower_bound or guess > upper_bound:
+                print("Invalid guess. Please enter a number within the specified range.")
+            elif guess < secret_number:
+                print("Too low. Try again!")
+            elif guess > secret_number:
+                print("Too high. Try again!")
+            else:
+                print("Congratulations! You guessed the correct number!")
+        except ValueError:
+            print("Please enter a valid integer.")
+
+# Run the game
+higher_lower_game()
